@@ -1,7 +1,13 @@
 ---
 title: Using Dumpling
 description: Dumping decrypted Wii U games for use in Cemu.
-redirect_from: /dumping-games
+redirect_from:
+  - /dumping-games
+  - /ftp/dumping-games/
+  - /ftp/dumping-games/digital
+  - /ftp/dumping-games/physical
+  - /ftp/dumping-updates-and-dlc
+  - /ftp/transferring-save-data
 ---
 
 In this section, we look at how to "dump" (copy) any games, updates, DLC, saves and account data from your Wii U system over to your PC.
