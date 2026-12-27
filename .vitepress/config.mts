@@ -1,4 +1,6 @@
-import { defineConfig } from 'vitepress'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
+import { createContentLoader, defineConfig } from 'vitepress'
 
 export default defineConfig({
   srcDir: 'docs',
@@ -58,6 +60,30 @@ export default defineConfig({
     outline: 'deep',
     search: {
       provider: 'local'
+    }
+  },
+
+  // GitHub Pages has no server-side redirects, so emit a small HTML page for
+  // every `redirect_from` in a page's frontmatter that forwards to that page.
+  async buildEnd({ outDir }) {
+    const pages = await createContentLoader('**/*.md').load()
+    for (const { url, frontmatter } of pages) {
+      for (const from of [frontmatter.redirect_from ?? []].flat()) {
+        const file = join(outDir, from.endsWith('/') ? `${from}index.html` : `${from}.html`)
+        await mkdir(dirname(file), { recursive: true })
+        await writeFile(file, `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirecting...</title>
+<link rel="canonical" href="https://cemu.cfw.guide${url}">
+<script>location.replace(${JSON.stringify(url)} + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=${url}">
+</head>
+<body><a href="${url}">This page has moved.</a></body>
+</html>
+`, { flag: 'wx' })
+      }
     }
   },
 

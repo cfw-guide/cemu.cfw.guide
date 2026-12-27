@@ -1,7 +1,11 @@
 ---
 title: Controller Configuration
 description: Setting up different controller types for use in the Cemu emulator.
-redirect_from: /motion-controls
+redirect_from:
+  - /motion-controls
+  - /controllers/
+  - /controllers/ds4windows
+  - /controllers/xinput
 ---
 
 In this section we will be configuring controller inputs and motion controls for Cemu.

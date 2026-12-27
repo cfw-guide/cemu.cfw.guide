@@ -1,6 +1,9 @@
 ---
 title: Optimizing Cemu
 description: Improving gameplay and performance in the Cemu emulator.
+redirect_from:
+  - /multicore-recompiling
+  - /using-async-(old)
 ---
 
 ## Required Reading
